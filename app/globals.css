@@ -1,0 +1,262 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Magical Disneyland-inspired palette */
+  --background: oklch(0.98 0.02 80); /* warm cream */
+  --foreground: oklch(0.25 0.08 280); /* deep magical purple-navy */
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.08 280);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.08 280);
+
+  /* Primary: Magical Pink */
+  --primary: oklch(0.7 0.22 0);
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary: Sunny Yellow */
+  --secondary: oklch(0.9 0.18 95);
+  --secondary-foreground: oklch(0.3 0.1 280);
+
+  --muted: oklch(0.96 0.03 80);
+  --muted-foreground: oklch(0.5 0.05 280);
+
+  /* Accent: Sky Blue */
+  --accent: oklch(0.8 0.15 230);
+  --accent-foreground: oklch(0.25 0.08 280);
+
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(0.9 0.04 80);
+  --input: oklch(0.92 0.03 80);
+  --ring: oklch(0.7 0.22 0);
+
+  /* Magical theme colors — brighter, candy-pop tuned */
+  --magic-pink: oklch(0.7 0.26 5);
+  --magic-yellow: oklch(0.88 0.2 96);
+  --magic-blue: oklch(0.7 0.19 235);
+  --magic-mint: oklch(0.82 0.18 168);
+  --magic-purple: oklch(0.62 0.25 308);
+  --magic-orange: oklch(0.76 0.21 52);
+  --magic-red: oklch(0.64 0.26 25);
+  --magic-sky: oklch(0.83 0.13 225);
+  --magic-lime: oklch(0.86 0.21 130);
+
+  --radius: 1.5rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-baloo), 'Comic Sans MS', system-ui, sans-serif;
+  --font-display: var(--font-fredoka), system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-magic-pink: var(--magic-pink);
+  --color-magic-yellow: var(--magic-yellow);
+  --color-magic-blue: var(--magic-blue);
+  --color-magic-mint: var(--magic-mint);
+  --color-magic-purple: var(--magic-purple);
+  --color-magic-orange: var(--magic-orange);
+  --color-magic-red: var(--magic-red);
+  --color-magic-sky: var(--magic-sky);
+  --color-magic-lime: var(--magic-lime);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+}
+
+/* Magical animations */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes rainbow-text {
+  0% { color: var(--magic-pink); }
+  20% { color: var(--magic-orange); }
+  40% { color: var(--magic-yellow); }
+  60% { color: var(--magic-mint); }
+  80% { color: var(--magic-blue); }
+  100% { color: var(--magic-purple); }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0px var(--magic-yellow)); }
+  50% { filter: drop-shadow(0 0 14px var(--magic-yellow)); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float { animation: float-gentle 4s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+.animate-sparkle { animation: sparkle 2s ease-in-out infinite; }
+.animate-rainbow { animation: rainbow-text 6s linear infinite; }
+.animate-glow { animation: glow-pulse 2.4s ease-in-out infinite; }
+.animate-bob { animation: bob 2.6s ease-in-out infinite; }
+
+/* Rainbow gradient text for big magical headlines */
+.rainbow-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--magic-pink) 0%,
+    var(--magic-orange) 22%,
+    var(--magic-yellow) 42%,
+    var(--magic-lime) 60%,
+    var(--magic-blue) 80%,
+    var(--magic-purple) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Bright candy sky gradients used on section backgrounds */
+.sky-gradient {
+  background: linear-gradient(
+    180deg,
+    oklch(0.8 0.16 235) 0%,
+    oklch(0.88 0.12 220) 45%,
+    oklch(0.95 0.09 180) 100%
+  );
+}
+
+/* Glow ring used behind hero art / popular cards */
+.magic-glow {
+  box-shadow:
+    0 0 0 6px color-mix(in oklch, var(--magic-yellow) 35%, transparent),
+    0 18px 50px color-mix(in oklch, var(--magic-purple) 30%, transparent);
+}
+
+/* Hand-drawn underline */
+.magic-underline {
+  background-image: linear-gradient(120deg, var(--magic-yellow) 0%, var(--magic-yellow) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 30%;
+  background-position: 0 88%;
+}
+
+/* Sparkle dots background */
+.dotted-bg {
+  background-image: radial-gradient(circle, oklch(0.7 0.22 0 / 0.15) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Cloud shape */
+.cloud-shape {
+  border-radius: 100px;
+  position: relative;
+}
+
+/* Mobile-first springy feedback.
+   Tap (:active) is the primary delight on touch devices.
+   Hover lift is layered in ONLY for true pointer/hover devices. */
+.bouncy {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.bouncy:active {
+  transform: scale(0.93);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bouncy:hover {
+    transform: translateY(-6px) scale(1.03) rotate(-1deg);
+  }
+}
+
+/* Tap-poppable elements (balloons, toys) */
+.poppable {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: oklch(0.96 0.03 80); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--magic-pink), var(--magic-purple));
+  border-radius: 10px;
+}
+
+/* Confetti / particle bits injected by GSAP bursts */
+.magic-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+}
+
+/* Respect users who prefer less motion: kill looping CSS animations.
+   (GSAP timelines are also guarded in JS via matchMedia.) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-wiggle,
+  .animate-sparkle,
+  .animate-rainbow,
+  .animate-glow,
+  .animate-bob {
+    animation: none !important;
+  }
+  .bouncy { transition: none; }
+  html { scroll-behavior: auto; }
+}
