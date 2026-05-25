@@ -335,12 +335,12 @@ export function HeroCastleScene({ className = "" }: { className?: string }) {
         <rect x="380" y="300" width="20" height="30" rx="10" fill="var(--magic-yellow)" />
       </g>
 
-      {/* floating balloons */}
-      <g className="scene-balloon" style={{ transformOrigin: "90px 360px" }}>
-        <Balloon color="var(--magic-red)" style={{ transform: "translate(60px,300px)", width: 60, height: 100 } as object} />
+      {/* floating balloons — drawn inline so each group animates cleanly */}
+      <g className="scene-balloon" style={{ transformOrigin: "60px 470px" }}>
+        <ellipse cx="60" cy="450" rx="28" ry="34" fill="var(--magic-red)" />
+        <path d="M60 484 q-6 11 0 22" stroke="var(--magic-red)" strokeWidth="2.6" fill="none" />
+        <ellipse cx="52" cy="439" rx="6" ry="9" fill="white" opacity="0.6" />
       </g>
-
-      {/* balloons drawn inline so they animate as groups */}
       <g className="scene-balloon" style={{ transformOrigin: "500px 380px" }}>
         <ellipse cx="500" cy="360" rx="26" ry="31" fill="var(--magic-orange)" />
         <path d="M500 391 q-6 10 0 20" stroke="var(--magic-orange)" strokeWidth="2.4" fill="none" />

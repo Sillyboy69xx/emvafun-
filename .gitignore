@@ -13,3 +13,7 @@ __v0_jsx-dev-runtime.ts
 node_modules
 .next/
 .DS_Store
+# linux sandbox build artifacts (safe to delete)
+.next-lx/
+build.log
+swc.log
